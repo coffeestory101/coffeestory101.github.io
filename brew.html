@@ -1,0 +1,132 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>沖煮遊戲｜咖啡101</title><meta name="description" content="九種煮咖啡的方法，九關：調粉水比、研磨、水溫、時間，沖出一杯不酸不苦的咖啡。過關後送你九種沖煮法的起點表。"><meta property="og:title" content="沖煮遊戲｜咖啡101"><meta property="og:description" content="九種煮咖啡的方法，九關：調粉水比、研磨、水溫、時間，沖出一杯不酸不苦的咖啡。">
+<meta property="og:image" content="https://coffeestory101.github.io/og.jpg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,500&family=Chiron+Sung+HK:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="mag.css">
+<style>
+.bg{max-width:760px;margin:0 auto;padding:0 18px 60px}
+.bhead{padding:34px 0 8px}
+.bhead h1{font-size:clamp(34px,7vw,56px);line-height:1.15}
+.bhead p{color:var(--mute);margin:14px 0 0;font-size:16px;line-height:1.8}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:26px 0 6px}
+.lv button{all:unset;cursor:pointer;background:var(--sheet);border:1px solid var(--line);padding:10px 10px 8px;font-family:"Noto Sans TC",sans-serif;line-height:1.35;position:relative}
+.lv button em{font:italic 500 15px "Bodoni Moda",serif;color:var(--cherry);display:block}
+.lv button b{font:700 16px "Chiron Sung HK","Noto Serif TC",serif;display:block}
+.lv button span{font-size:12px;color:var(--mute)}
+.lv button i{position:absolute;right:8px;top:8px;font-style:normal;font-size:12px;color:var(--cherry);letter-spacing:1px}
+.lv button[aria-current]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.lv button:focus-visible{outline:2px solid var(--cherry);outline-offset:2px}
+.tot{font:500 13px "Noto Sans TC",sans-serif;color:var(--mute);margin:6px 0 22px}
+.stage{background:var(--sheet);border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:22px 18px 24px}
+.stage small{font:italic 500 15px "Bodoni Moda",serif;color:var(--cherry)}
+.stage h2{font-size:30px;margin:2px 0 4px}
+.stage .why{font-size:15px;color:var(--mute);line-height:1.75;margin:0 0 16px}
+.ctl{display:grid;gap:14px}
+.ctl label{display:grid;grid-template-columns:78px 1fr 84px;align-items:center;gap:10px;font:500 15px "Noto Sans TC",sans-serif}
+.ctl output{text-align:right;font:500 16px "Bodoni Moda",serif}
+input[type=range]{width:100%;accent-color:#A31D2B;height:28px}
+.ends{display:grid;grid-template-columns:78px 1fr 84px;gap:10px;font:12px "Noto Sans TC",sans-serif;color:var(--mute);margin-top:-12px}
+.ends span:nth-child(2){display:flex;justify-content:space-between}
+.go{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;text-align:center;margin:20px 0 0;padding:13px 0;background:var(--ink);color:#fff;font:700 17px "Noto Sans TC",sans-serif;letter-spacing:.1em}
+.go:focus-visible{outline:2px solid var(--cherry);outline-offset:3px}
+.res{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;margin-top:22px;min-height:150px}
+.res svg{width:120px;height:auto}
+.res h3{font-size:22px;margin:0 0 4px}
+.res .stars{font-size:20px;color:var(--cherry);letter-spacing:3px}
+.res p{font-size:15px;line-height:1.75;margin:6px 0 0;color:var(--mute)}
+.chart{margin-top:18px;border:1px solid var(--line);background:#fff}
+.chart svg{display:block;width:100%;height:auto}
+.ans{margin-top:16px;border-left:3px solid var(--cherry);padding:4px 0 4px 14px;font:500 14px/1.8 "Noto Sans TC",sans-serif;display:none}
+.ans.on{display:block}
+.next{all:unset;cursor:pointer;font:700 15px "Noto Sans TC",sans-serif;color:var(--cherry);margin-top:10px;display:none}
+.next.on{display:inline-block}
+.tbl{margin-top:44px}
+.tbl h2{font-size:26px}
+.tbl p{color:var(--mute);font-size:15px}
+.tbl table{width:100%;border-collapse:collapse;font:500 14px/1.6 "Noto Sans TC",sans-serif;margin-top:10px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:9px 4px;text-align:left;vertical-align:top}
+.tbl th{font-weight:700;border-bottom:2px solid var(--ink)}
+.tbl td:first-child{font-weight:700;white-space:nowrap}
+.foot{margin-top:30px;font:13px/1.8 "Noto Sans TC",sans-serif;color:var(--mute)}
+@media (max-width:420px){.res{grid-template-columns:92px 1fr}.res svg{width:92px}.tbl table{font-size:13px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<header class="mast"><div class="w"><a class="logo" href="index.html"><b>咖啡101</b><span>Coffee 101</span></a><nav aria-label="主選單"><a href="stories.html">故事</a><a href="timeline.html">時間軸</a><a href="origins.html">產地</a><a href="guide.html">圖鑑</a><a href="taipei.html">台北老店</a><a href="brew.html" aria-current=page>沖煮遊戲</a></nav></div></header>
+<main class="bg">
+<header class="bhead"><h1>九種煮法，九關。</h1><p>每一關給你一種器材。調粉水比、研磨、水溫和時間，沖出一杯不酸、不苦、不淡、不濃的咖啡。拿到三顆星，就會解鎖這種煮法的起點數字。</p></header>
+<div class="lv" id="lv"></div><p class="tot" id="tot"></p>
+<section class="stage" aria-live="polite">
+<small id="no"></small><h2 id="nm"></h2><p class="why" id="why"></p>
+<div class="ctl" id="ctl"></div>
+<button class="go" id="brewbtn">沖一杯</button>
+<div class="res" id="res" hidden><svg viewBox="0 0 120 130" aria-hidden="true"><path d="M18 30h78l-8 82a10 10 0 0 1-10 9H36a10 10 0 0 1-10-9z" fill="#fff" stroke="#23160F" stroke-width="3"/><clipPath id="cp"><path d="M18 30h78l-8 82a10 10 0 0 1-10 9H36a10 10 0 0 1-10-9z"/></clipPath><rect id="liq" clip-path="url(#cp)" x="10" y="121" width="100" height="0" fill="#5a3a24"/><path d="M96 50h8a12 12 0 0 1 0 24h-11" fill="none" stroke="#23160F" stroke-width="3"/><g id="steam" opacity="0"><path d="M42 22c-6-6 6-10 0-16M58 22c-6-6 6-10 0-16M74 22c-6-6 6-10 0-16" fill="none" stroke="#A31D2B" stroke-width="2"/></g></svg>
+<div><div class="stars" id="stars"></div><h3 id="taste"></h3><p id="hint"></p><button class="next" id="nx">下一關 →</button></div></div>
+<div class="chart" id="chartbox" hidden><svg id="chart" viewBox="0 0 340 210" role="img" aria-label="沖煮控制圖：橫軸萃取，縱軸濃度"></svg></div>
+<div class="ans" id="ans"></div>
+</section>
+<section class="tbl"><h2>九種煮法的起點表</h2><p>先照這張表沖，再依口味微調。數字是常見的起點，不是唯一答案；豆子、烘焙度、器材都會讓它移動。</p>
+<table><thead><tr><th>煮法</th><th>粉水比</th><th>研磨</th><th>水溫</th><th>時間</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="foot">酸、尖、水水的：多半是萃取不足，試著磨細一點、水溫高一點或時間長一點。<br>苦、澀、口乾：多半是萃取過度，反過來調。<br>太淡或太濃：先動粉水比，不要先動研磨。<br>Instagram <a href="https://www.instagram.com/coffeestory101/" target="_blank" rel="noopener">@coffeestory101</a></p></section>
+</main>
+<script>
+const G=["極細","細","中細","中","中粗","粗","極粗"];
+const gname=v=>G[Math.min(6,Math.max(0,Math.round((v-1)/9*6)))];
+const fmtT=(s,u)=>u==="h"?s+" 小時":(s>=60?Math.floor(s/60)+":"+String(s%60).padStart(2,"0"):s+" 秒");
+const M=[
+{id:"v60",nm:"手沖",en:"Pour-over / V60",why:"熱水一圈一圈慢慢澆，水流過粉層把味道帶下來。最常見的入門煮法。",dose:15,r:[15,17,10,20,.5],g:[4,6],t:[90,96,80,100],s:[150,210,60,360,10],u:"s",st:{r:12,g:8,t:84,s:90},ans:"1:15～1:17、中細研磨、90～96°C、2:30～3:30"},
+{id:"press",nm:"法式濾壓壺",en:"French press",why:"粉直接泡在水裡，時間到再壓下濾網。泡得久，所以要磨粗，不然會苦又有渣。",dose:15,r:[12,16,8,20,.5],g:[7,9],t:[92,96,80,100],s:[240,300,60,480,15],u:"s",st:{r:18,g:3,t:96,s:420},ans:"1:12～1:16、粗研磨、92～96°C、4～5 分鐘"},
+{id:"aero",nm:"愛樂壓",en:"AeroPress",why:"用手壓空氣把咖啡推過濾紙，時間短，所以研磨偏細、水溫可以低一點。",dose:15,r:[12,16,8,20,.5],g:[3,5],t:[80,92,70,100],s:[60,120,20,240,10],u:"s",st:{r:19,g:8,t:98,s:200},ans:"1:12～1:16、中細研磨、80～92°C、1～2 分鐘"},
+{id:"moka",nm:"摩卡壺",en:"Moka pot",why:"下壺的水煮滾後被蒸氣壓上來穿過粉，像家用的簡易濃縮。粉水比很濃。",dose:15,r:[7,10,5,16,.5],g:[2,4],t:[85,99,60,100],s:[180,300,60,480,15],u:"s",st:{r:14,g:7,t:65,s:90},ans:"1:7～1:10、細研磨、下壺放熱水、3～5 分鐘"},
+{id:"esp",nm:"義式濃縮",en:"Espresso",why:"機器用約 9 bar 的壓力在半分鐘內萃取。這裡的比例是粉重比出杯液重。",dose:18,r:[1.8,2.5,1,4,.1],g:[1,3],t:[90,94,80,100],s:[25,32,10,60,1],u:"s",st:{r:3.4,g:6,t:86,s:15},ans:"1:2 左右（18g 粉出 36g 液）、極細～細研磨、90～94°C、25～32 秒"},
+{id:"cold",nm:"冷萃",en:"Cold brew",why:"不靠溫度、靠時間。冷水泡一整晚，酸度低、口感圓。",dose:60,r:[8,12,4,16,.5],g:[7,10],t:[2,25,2,40],s:[12,18,2,30,1],u:"h",st:{r:15,g:3,t:35,s:4},ans:"1:8～1:12、粗研磨、冷水或室溫、12～18 小時"},
+{id:"siphon",nm:"虹吸壺",en:"Siphon",why:"下球加熱，水被推到上壺泡粉；離火後咖啡被吸回下球。看起來像化學實驗。",dose:20,r:[13,16,8,20,.5],g:[4,6],t:[88,94,75,100],s:[60,90,20,240,5],u:"s",st:{r:10,g:9,t:99,s:180},ans:"1:13～1:16、中研磨、88～94°C、浸泡 60～90 秒"},
+{id:"phin",nm:"越南滴漏",en:"Vietnamese phin",why:"金屬小濾杯架在杯口，靠重力一滴一滴慢慢落。傳統上配煉乳，所以煮得很濃。",dose:20,r:[5,8,3,15,.5],g:[5,7],t:[92,98,75,100],s:[240,330,60,480,15],u:"s",st:{r:13,g:2,t:80,s:100},ans:"1:5～1:8、中～中粗研磨、92～98°C、4～5 分半"},
+{id:"turk",nm:"土耳其咖啡",en:"Turkish coffee",why:"磨成像麵粉一樣的粉，和水一起放進小銅壺慢慢加熱，連粉一起倒進杯裡。",dose:7,r:[9,11,5,16,.5],g:[1,1.5],t:[90,98,70,100],s:[120,240,30,420,10],u:"s",st:{r:15,g:6,t:75,s:60},ans:"1:9～1:11、極細如粉、加熱到快沸騰別滾、2～4 分鐘"}
+];
+const K="coffee101-brew";let save={};try{save=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+const store=()=>{try{localStorage.setItem(K,JSON.stringify(save))}catch(e){}};
+let cur=0,v={};
+const $=id=>document.getElementById(id);
+function map(){$("lv").innerHTML=M.map((m,i)=>`<button data-i="${i}" ${i===cur?'aria-current="step"':''}><em>${i+1}</em><b>${m.nm}</b><span>${m.en}</span><i>${"★".repeat(save[m.id]||0)}</i></button>`).join("");
+ const n=Object.values(save).filter(x=>x>=3).length;$("tot").textContent=`已經三星 ${n}／9 關`+(n===9?"　全部過關，你可以開咖啡館了。":"");
+ $("lv").querySelectorAll("button").forEach(b=>b.onclick=()=>load(+b.dataset.i));}
+function sl(key,lab,min,max,step,val,fmt,lo,hi){return `<label>${lab}<input type="range" id="${key}" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${lab}"><output id="${key}o">${fmt(val)}</output></label><div class="ends"><span></span><span><span>${lo}</span><span>${hi}</span></span><span></span></div>`}
+function load(i){cur=i;const m=M[i];v={...m.st};
+ $("no").textContent=`第 ${i+1} 關　${m.en}`;$("nm").textContent=m.nm;$("why").textContent=m.why;
+ const rf=x=>m.id==="esp"?`1 : ${(+x).toFixed(1)}`:`1 : ${+x}`;
+ const tf=x=>m.id==="cold"?`${x}°C`:`${x}°C`;
+ $("ctl").innerHTML=sl("r","粉水比",m.r[2],m.r[3],m.r[4],v.r,rf,"濃","淡")+sl("g","研磨",1,10,.5,v.g,gname,"細","粗")+sl("t","水溫",m.t[2],m.t[3],1,v.t,tf,"低","高")+sl("s","時間",m.s[2],m.s[3],m.s[4],v.s,x=>fmtT(+x,m.u),"短","長");
+ [["r",rf],["g",gname],["t",tf],["s",x=>fmtT(+x,m.u)]].forEach(([k,f])=>{const e=$(k);e.oninput=()=>{v[k]=+e.value;$(k+"o").textContent=f(e.value)}});
+ $("res").hidden=true;$("chartbox").hidden=true;$("ans").className="ans";$("nx").className="next";map();}
+const inr=(x,a)=>x>=a[0]-1e-9&&x<=a[1]+1e-9;
+function brew(){const m=M[cur];
+ const mid=a=>(a[0]+a[1])/2, half=a=>Math.max(.5,(a[1]-a[0])/2);
+ // 萃取：磨細、溫度高、時間長都會多萃取
+ const ex=(mid(m.g)-v.g)/(half(m.g)*1.6)+(v.t-mid(m.t))/(half(m.t)*2.2)+Math.log(v.s/mid(m.s))/(Math.log(m.s[1]/m.s[0])*1.1);
+ const st=(mid(m.r)-v.r)/half(m.r); // >0 太濃
+ const ok=[inr(v.r,m.r),inr(v.g,m.g),inr(v.t,m.t),inr(v.s,m.s)].filter(Boolean).length;
+ let stars=ok===4?3:ok===3&&Math.abs(ex)<1.2&&Math.abs(st)<1.2?2:Math.abs(ex)<1.6&&Math.abs(st)<1.6?1:0;
+ let taste=[],hint=[];
+ if(ex<-1){taste.push("酸、尖、水水的");hint.push(v.g>m.g[1]?"磨細一點":v.t<m.t[0]?"水溫高一點":"時間長一點")}
+ else if(ex>1){taste.push("苦、澀、口乾");hint.push(v.g<m.g[0]?"磨粗一點":v.t>m.t[1]?"水溫低一點":"時間短一點")}
+ if(st>1){taste.push("太濃");hint.push("水多一點（比例往右）")}else if(st<-1){taste.push("太淡");hint.push("粉多一點（比例往左）")}
+ if(!taste.length)taste.push(stars===3?"甜、乾淨、剛剛好":"很接近了");
+ if(!hint.length&&stars<3){const off=[!inr(v.r,m.r)&&"粉水比",!inr(v.g,m.g)&&"研磨",!inr(v.t,m.t)&&"水溫",!inr(v.s,m.s)&&"時間"].filter(Boolean);hint.push(`再調一下${off.join("、")}`)}
+ $("res").hidden=false;$("stars").textContent="★".repeat(stars)+"☆".repeat(3-stars);
+ $("taste").textContent=taste.join("，");$("hint").textContent=stars===3?"三顆星。這杯可以端出去了。":hint.join("；")+"。";
+ const dark=Math.max(0,Math.min(1,.55+st*.18)),col=`rgb(${Math.round(150-110*dark)},${Math.round(100-78*dark)},${Math.round(60-50*dark)})`;
+ const L=$("liq");L.setAttribute("fill",col);L.style.transition="none";L.setAttribute("y",121);L.setAttribute("height",0);
+ requestAnimationFrame(()=>{L.style.transition="y .9s ease, height .9s ease";L.setAttribute("y",44);L.setAttribute("height",77)});
+ $("steam").setAttribute("opacity",m.id==="cold"?0:.8);
+ chart(ex,st);$("chartbox").hidden=false;
+ if(stars>(save[m.id]||0)){save[m.id]=stars;store()}
+ if(stars===3){$("ans").innerHTML=`<b>${m.nm}的起點</b><br>${m.ans}`;$("ans").className="ans on"}
+ $("nx").className=cur<8?"next on":"next";map();}
+function chart(ex,st){const x=c=>170+Math.max(-2.4,Math.min(2.4,c))*58,y=c=>105-Math.max(-1.6,Math.min(1.6,c))*52;
+ $("chart").innerHTML=`<rect x="0" y="0" width="340" height="210" fill="#fff"/>
+<rect x="112" y="53" width="116" height="104" fill="#A31D2B" opacity=".08" stroke="#A31D2B" stroke-dasharray="4 3"/>
+<line x1="20" y1="105" x2="320" y2="105" stroke="#D6D7D2"/><line x1="170" y1="12" x2="170" y2="198" stroke="#D6D7D2"/>
+<g font-family="Noto Sans TC,sans-serif" font-size="12" fill="#4D473E"><text x="170" y="26" text-anchor="middle">太濃</text><text x="170" y="194" text-anchor="middle">太淡</text><text x="26" y="101">萃取不足</text><text x="26" y="118">酸</text><text x="314" y="101" text-anchor="end">萃取過度</text><text x="314" y="118" text-anchor="end">苦</text><text x="170" y="150" text-anchor="middle" fill="#A31D2B">平衡</text></g>
+<circle cx="${x(ex)}" cy="${y(st)}" r="9" fill="#23160F"/><circle cx="${x(ex)}" cy="${y(st)}" r="15" fill="none" stroke="#23160F" opacity=".3"/>`}
+$("brewbtn").onclick=brew;$("nx").onclick=()=>{load(Math.min(8,cur+1));window.scrollTo({top:$("nm").offsetTop-90,behavior:"smooth"})};
+$("tb").innerHTML=M.map(m=>{const p=m.ans.split("、");return `<tr><td>${m.nm}</td><td>${p[0]}</td><td>${p[1]}</td><td>${p[2]}</td><td>${p.slice(3).join("、")}</td></tr>`}).join("");
+const h=location.hash.slice(1),hi=M.findIndex(m=>m.id===h);load(hi>=0?hi:0);
+</script></body></html>
