@@ -25,7 +25,7 @@
 <main class="bg"><header class="bhead"><h1>九個線索，猜煮法。</h1><p>每題一個線索，從四個選項裡挑出是哪一種煮咖啡的方法。九題都答完，看看你是哪一級的咖啡人。</p></header>
 <div class="prog"><span id="pn"></span><span id="sc"></span></div><div class="bar"><i id="pb"></i></div>
 <section class="card" id="qc" aria-live="polite"><small id="qn"></small><p class="clue" id="cl"></p><div class="opts" id="op"></div>
-<div class="rev" id="rv" hidden><svg viewBox="0 0 100 100" id="ic" aria-hidden="true"></svg><div><b id="rn"></b><span id="rt"></span></div></div><button class="nx" id="nx" hidden>下一題</button></section>
+<div class="rev" id="rv" hidden><svg viewBox="0 0 100 100" id="ic" aria-hidden="true"></svg><div><b id="rn"></b><span id="rt"></span><span id="rx" style="display:block;margin-top:6px;color:var(--ink);line-height:1.7"></span></div></div><button class="nx" id="nx" hidden>下一題</button></section>
 <section class="card end" id="en" hidden><small>Result</small><h2 id="eh"></h2><p id="ep"></p><a class="go" href="brew.html">接著玩：九種煮法沖煮遊戲</a><a class="go" href="#" id="again">再玩一次</a></section>
 <p style="margin-top:28px;font:13px/1.8 'Noto Sans TC',sans-serif;color:var(--mute)">Instagram <a href="https://www.instagram.com/coffeestory101/" target="_blank" rel="noopener">@coffeestory101</a></p></main>
 <script>
@@ -50,6 +50,7 @@ const Q=[
 {k:"aero",nm:"愛樂壓",clue:"長得像一支大針筒，用手把咖啡壓進杯子"},
 {k:"v60",nm:"手沖",clue:"濾紙放進錐形杯，細嘴壺繞著圈慢慢澆"}];
 
+const X={"esp": ["濃、厚，表面有油脂", "粉 18g 出 36g，25–32 秒"], "turk": ["濃稠、有粉感，常和糖一起煮", "1:9–11，磨到像麵粉"], "phin": ["濃苦，配上煉乳的甜", "1:5–8，滴 4–5 分鐘"], "siphon": ["乾淨、香氣明亮", "1:13–16，浸泡 60–90 秒"], "cold": ["酸度低、口感圓順", "1:8–12，冷泡 12–18 小時"], "press": ["口感厚，有油脂和細粉", "1:12–16，粗研磨泡 4 分鐘"], "moka": ["濃、偏苦，帶焦香", "1:7–10，中小火"], "aero": ["乾淨，可濃可淡", "1:12–16，1–2 分鐘"], "v60": ["乾淨，風味層次清楚", "1:15–17，2:30–3:30"]};
 const $=i=>document.getElementById(i);let order=[],qi=0,score=0;
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function start(){order=sh(Q);qi=0;score=0;$("en").hidden=true;$("qc").hidden=false;show()}
@@ -60,7 +61,7 @@ function show(){const q=order[qi];$("pn").textContent=`第 ${qi+1}／9 題`;$("s
  $("op").querySelectorAll("button").forEach(b=>b.onclick=()=>pick(b,q))}
 function pick(b,q){const bs=$("op").querySelectorAll("button");if(bs[0].disabled)return;bs.forEach(x=>{x.disabled=true;if(x.dataset.k===q.k)x.className="ok"});
  if(b.dataset.k===q.k){score++}else b.className="no";
- $("ic").innerHTML=ICON[q.k];$("rn").textContent=q.nm;$("rt").textContent=b.dataset.k===q.k?"答對了":"答案是這個";$("rv").hidden=false;
+ $("ic").innerHTML=ICON[q.k];$("rn").textContent=q.nm;$("rt").textContent=b.dataset.k===q.k?"答對了":"答案是這個";$("rx").innerHTML=`口感：${X[q.k][0]}<br>起點：${X[q.k][1]}`;$("rv").hidden=false;
  $("sc").textContent=`答對 ${score}`;$("nx").textContent=qi<8?"下一題":"看結果";$("nx").hidden=false;$("nx").focus()}
 $("nx").onclick=()=>{qi++;if(qi<9)show();else end()};
 function end(){$("qc").hidden=true;$("en").hidden=false;$("pb").style.width="100%";$("pn").textContent="九題答完";
