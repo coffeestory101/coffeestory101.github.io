@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>猜煮法｜咖啡101</title><meta name="description" content="九個線索，猜猜是哪一種煮咖啡的方法。義式、土耳其、越南滴漏、虹吸、冷萃、法壓、摩卡壺、愛樂壓、手沖，你答得出幾題？"><meta property="og:title" content="猜煮法｜咖啡101"><meta property="og:description" content="九個線索，猜猜是哪一種煮咖啡的方法，你答得出幾題？">
+<meta property="og:image" content="https://coffeestory101.github.io/og.jpg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,500&family=Chiron+Sung+HK:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="mag.css">
+<style>
+[hidden]{display:none!important}
+.bg{max-width:680px;margin:0 auto;padding:0 18px 60px}
+.bhead{padding:34px 0 8px}.bhead h1{font-size:clamp(34px,7vw,56px);line-height:1.15}.bhead p{color:var(--mute);margin:14px 0 0;font-size:16px;line-height:1.8}
+.prog{font:500 14px "Noto Sans TC",sans-serif;color:var(--mute);margin:24px 0 8px;display:flex;justify-content:space-between}
+.bar{height:3px;background:var(--line)}.bar i{display:block;height:3px;background:var(--cherry);transition:width .3s}
+.card{background:var(--sheet);border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:26px 20px;margin-top:16px}
+.card small{font:italic 500 15px "Bodoni Moda",serif;color:var(--cherry)}
+.clue{font:700 24px/1.6 "Chiron Sung HK","Noto Serif TC",serif;margin:8px 0 20px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:14px 6px;border:1px solid var(--ink);background:#fff;font:700 17px "Noto Sans TC",sans-serif}
+.opts button:focus-visible{outline:2px solid var(--cherry);outline-offset:2px}
+.opts button.ok{background:var(--ink);color:#fff}.opts button.no{border-color:var(--cherry);color:var(--cherry);text-decoration:line-through}
+.rev{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;margin-top:20px}
+.rev svg{width:96px;height:96px;fill:none;stroke:#23160F;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rev b{font:700 22px "Chiron Sung HK","Noto Serif TC",serif;display:block}.rev span{font-size:15px;color:var(--mute)}
+.nx{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;text-align:center;margin-top:20px;padding:13px 0;background:var(--ink);color:#fff;font:700 17px "Noto Sans TC",sans-serif;letter-spacing:.1em}
+.end h2{font-size:34px;margin:6px 0}.end p{color:var(--mute);line-height:1.8}
+.end a.go{display:block;text-align:center;margin-top:18px;padding:13px 0;border:1px solid var(--ink);font:700 16px "Noto Sans TC",sans-serif;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<header class="mast"><div class="w"><a class="logo" href="index.html"><b>咖啡101</b><span>Coffee 101</span></a><nav aria-label="主選單"><a href="stories.html">故事</a><a href="guide.html">圖鑑</a><a href="taipei.html">台北老店</a><a href="guess.html" aria-current=page>猜煮法</a><a href="brew.html">沖煮遊戲</a></nav></div></header>
+<main class="bg"><header class="bhead"><h1>九個線索，猜煮法。</h1><p>每題一個線索，從四個選項裡挑出是哪一種煮咖啡的方法。九題都答完，看看你是哪一級的咖啡人。</p></header>
+<div class="prog"><span id="pn"></span><span id="sc"></span></div><div class="bar"><i id="pb"></i></div>
+<section class="card" id="qc" aria-live="polite"><small id="qn"></small><p class="clue" id="cl"></p><div class="opts" id="op"></div>
+<div class="rev" id="rv" hidden><svg viewBox="0 0 100 100" id="ic" aria-hidden="true"></svg><div><b id="rn"></b><span id="rt"></span></div></div><button class="nx" id="nx" hidden>下一題</button></section>
+<section class="card end" id="en" hidden><small>Result</small><h2 id="eh"></h2><p id="ep"></p><a class="go" href="brew.html">接著玩：九種煮法沖煮遊戲</a><a class="go" href="#" id="again">再玩一次</a></section>
+<p style="margin-top:28px;font:13px/1.8 'Noto Sans TC',sans-serif;color:var(--mute)">Instagram <a href="https://www.instagram.com/coffeestory101/" target="_blank" rel="noopener">@coffeestory101</a></p></main>
+<script>
+const ICON={
+esp:'<path d="M28 44h40v16a20 20 0 0 1-40 0z"/><path d="M68 48h6a7 7 0 0 1 0 14h-8"/><path d="M18 82h64"/><path d="M30 48c8 3 28 3 36 0"/>',
+turk:'<path d="M34 36h30l-4 8 6 30a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8l6-30z"/><path d="M64 40l26-14"/><path d="M38 52h22"/>',
+phin:'<path d="M30 56h40l-4 30H34z"/><path d="M34 34h32v18H34z"/><path d="M24 52h52"/><path d="M38 28h24v6H38z"/><path d="M36 76h28" stroke-dasharray="2 4"/>',
+siphon:'<circle cx="50" cy="30" r="14"/><path d="M50 44v12"/><circle cx="50" cy="68" r="14"/><path d="M30 88h40"/><path d="M50 82v6"/><path d="M44 20c4 2 8 2 12 0"/>',
+cold:'<path d="M32 26h36v8l4 6v44a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6V40l4-6z"/><rect x="38" y="52" width="10" height="10"/><rect x="52" y="60" width="10" height="10"/><path d="M28 46h44"/>',
+press:'<path d="M32 30h34v54H32z"/><path d="M66 40h8a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6h-8"/><path d="M49 14v40"/><path d="M42 14h14"/><path d="M34 54h30"/>',
+moka:'<path d="M34 50h32l6 34H28z"/><path d="M38 50l-4-24h32l-4 24"/><path d="M50 26v-6"/><path d="M66 32h10l-6 14"/><path d="M28 50h44"/>',
+aero:'<path d="M36 18h28v12H36z"/><path d="M38 30h24v34H38z"/><path d="M34 64h32"/><path d="M30 68h40v18a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6z"/><path d="M50 8v10"/>',
+v60:'<path d="M24 30h52L58 58H42z"/><path d="M30 64h40v18a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8z"/><path d="M70 68h6a6 6 0 0 1 0 12h-6"/><path d="M42 58v6M58 58v6"/>'};
+const Q=[
+{k:"esp",nm:"義式濃縮",clue:"杯子很小，表面一層榛果色的泡沫，兩三口就喝完"},
+{k:"turk",nm:"土耳其咖啡",clue:"粉不過濾，連粉一起倒進小杯，喝到最後杯底一層泥"},
+{k:"phin",nm:"越南滴漏",clue:"金屬小濾杯架在杯口，杯底先放一層煉乳"},
+{k:"siphon",nm:"虹吸壺",clue:"上下兩顆玻璃球，下面加熱，水被推到上面泡粉"},
+{k:"cold",nm:"冷萃",clue:"完全不用熱水，放進冰箱泡一整晚"},
+{k:"press",nm:"法式濾壓壺",clue:"粉直接泡在壺裡，四分鐘後把金屬濾網壓下去"},
+{k:"moka",nm:"摩卡壺",clue:"放在爐火上的八角鋁壺，咖啡從中間咕嚕咕嚕冒上來"},
+{k:"aero",nm:"愛樂壓",clue:"長得像一支大針筒，用手把咖啡壓進杯子"},
+{k:"v60",nm:"手沖",clue:"濾紙放進錐形杯，細嘴壺繞著圈慢慢澆"}];
+
+const $=i=>document.getElementById(i);let order=[],qi=0,score=0;
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function start(){order=sh(Q);qi=0;score=0;$("en").hidden=true;$("qc").hidden=false;show()}
+function show(){const q=order[qi];$("pn").textContent=`第 ${qi+1}／9 題`;$("sc").textContent=`答對 ${score}`;$("pb").style.width=(qi/9*100)+"%";
+ $("qn").textContent=`No. ${qi+1}`;$("cl").textContent=q.clue;$("rv").hidden=true;$("nx").hidden=true;
+ const opts=sh([q,...sh(Q.filter(x=>x!==q)).slice(0,3)]);
+ $("op").innerHTML=opts.map(o=>`<button data-k="${o.k}">${o.nm}</button>`).join("");
+ $("op").querySelectorAll("button").forEach(b=>b.onclick=()=>pick(b,q))}
+function pick(b,q){const bs=$("op").querySelectorAll("button");if(bs[0].disabled)return;bs.forEach(x=>{x.disabled=true;if(x.dataset.k===q.k)x.className="ok"});
+ if(b.dataset.k===q.k){score++}else b.className="no";
+ $("ic").innerHTML=ICON[q.k];$("rn").textContent=q.nm;$("rt").textContent=b.dataset.k===q.k?"答對了":"答案是這個";$("rv").hidden=false;
+ $("sc").textContent=`答對 ${score}`;$("nx").textContent=qi<8?"下一題":"看結果";$("nx").hidden=false;$("nx").focus()}
+$("nx").onclick=()=>{qi++;if(qi<9)show();else end()};
+function end(){$("qc").hidden=true;$("en").hidden=false;$("pb").style.width="100%";$("pn").textContent="九題答完";
+ const lv=score===9?"咖啡館老闆":score>=7?"常客":score>=4?"咖啡入門":"還在喝三合一";
+ $("eh").textContent=`答對 ${score}／9：${lv}`;$("ep").textContent="分數截圖留言告訴我。想自己沖一杯試試看，下面有九種煮法的沖煮遊戲。";
+ try{const k="coffee101-guess",b=+(localStorage.getItem(k)||0);if(score>b)localStorage.setItem(k,score)}catch(e){}}
+$("again").onclick=e=>{e.preventDefault();start()};start();
+</script></body></html>
